@@ -1,0 +1,316 @@
+:root {
+  font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #493743;
+  background: #fff3f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --pink: #ff6f9f;
+  --deep-pink: #e94d83;
+  --ink: #493743;
+  --soft: #fff3f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe0eb 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 75%, #ffd8e6 0 3px, transparent 4px),
+    linear-gradient(135deg, #fff8fa, var(--soft));
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.question-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: clamp(30px, 6vw, 54px) 25px 34px;
+  border: 1px solid rgba(255, 111, 159, 0.18);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 70px rgba(183, 91, 126, 0.14);
+  text-align: center;
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.question-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.heart-mark {
+  display: inline-grid;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 25px;
+  background: #fff0f5;
+  font-size: 40px;
+  transform: rotate(-7deg);
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.eyebrow,
+.success-eyebrow {
+  margin: 0;
+  color: #bd7892;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.question-card h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.question-copy {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #806b78;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.button-area {
+  position: relative;
+  width: min(100%, 300px);
+  height: 88px;
+  margin: 23px auto 0;
+  isolation: isolate;
+}
+
+.question-button {
+  position: absolute;
+  top: 50%;
+  min-width: 112px;
+  padding: 14px 27px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 750;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.yes-button {
+  left: calc(50% - 124px);
+  z-index: 2;
+  color: #fff;
+  background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+  box-shadow: 0 9px 22px rgba(233, 77, 131, 0.27);
+  transform: translateY(-50%);
+}
+
+.yes-button:hover {
+  transform: translateY(calc(-50% - 3px)) scale(1.04);
+  box-shadow: 0 13px 27px rgba(233, 77, 131, 0.32);
+}
+
+.no-button {
+  left: calc(50% + 12px);
+  z-index: 3;
+  color: #725e69;
+  background: #f5edf1;
+  transform: translateY(-50%);
+}
+
+.no-button.is-moving {
+  transform: none;
+}
+
+.no-button:hover {
+  background: #f0e5eb;
+}
+
+.question-button:focus-visible {
+  outline: 3px solid rgba(171, 62, 105, 0.3);
+  outline-offset: 4px;
+}
+
+.hint {
+  min-height: 22px;
+  margin: 5px 0 0;
+  color: #a48d99;
+  font-size: 0.83rem;
+}
+
+/* The success canvas fills the viewport, while its invisible target keeps
+   the finished word-rose centered in the same compact composition area. */
+.success-screen {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: max(26px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 218, 231, 0.72), transparent 58%),
+    linear-gradient(145deg, #fff8fa, #ffedf3 55%, #fff8fa);
+  animation: success-appear 600ms ease both;
+}
+
+.rose-target {
+  position: absolute;
+  top: 56.5%;
+  left: 50%;
+  z-index: 1;
+  width: min(88vw, 470px);
+  height: min(58svh, 540px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.rose-canvas {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.success-content {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  margin-top: clamp(8px, 3vh, 26px);
+  text-shadow: 0 3px 18px rgba(210, 80, 127, 0.12);
+}
+
+.success-title {
+  margin: 8px 0 7px;
+  color: #b83365;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.success-subtitle {
+  max-width: 420px;
+  margin: 0;
+  color: #8c6374;
+  font-size: clamp(0.94rem, 3.5vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.rose-caption {
+  position: relative;
+  z-index: 3;
+  margin: auto 0 0;
+  padding-bottom: clamp(8px, 2vh, 20px);
+  color: #9b6b7e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.heart-burst {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -34px;
+  opacity: 0;
+  animation-name: float-up;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: rotate(-7deg) scale(1); }
+  50% { transform: rotate(-7deg) scale(1.08); }
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.7); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-110vh) rotate(28deg) scale(1.25); }
+}
+
+@keyframes success-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 420px) {
+  .app-shell { padding: 16px; }
+  .question-card { padding-right: 19px; padding-left: 19px; }
+  .question-button { min-width: 104px; padding: 13px 22px; }
+  .yes-button { left: calc(50% - 116px); }
+  .no-button { left: calc(50% + 12px); }
+  .success-content { margin-top: clamp(10px, 3vh, 24px); }
+}
+
+@media (max-height: 650px) {
+  .success-content { margin-top: 8px; }
+  .rose-target { height: min(54svh, 420px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
